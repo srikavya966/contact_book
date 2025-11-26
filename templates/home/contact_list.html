@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact List</title>
+</head>
+<body>
+    <h1>Contact Book</h1>
+    <a href="{% url 'contact_add' %}">Add Contact</a>
+    <ul>
+        {% for contact in contacts %}
+        <li>
+            {{ contact.FirstName }} {{ contact.LastName }} - {{ contact.Email }} - {{ contact.ContactNumber }}
+            <a href="{% url 'contact_edit' contact.pk %}">Edit</a>
+            <a href="{% url 'contact_delete' contact.pk %}">Delete</a>
+        </li>
+        {% empty %}
+        <li>No contacts available.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
